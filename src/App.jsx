@@ -19,10 +19,12 @@ import {
   Check,
 } from "lucide-react";
 import RaunetScrollBackdrop from "./components/RaunetScrollBackdrop";
+import FloatingRaunetBadge from "./components/FloatingRaunetBadge";
+import { useAnimatedFavicon } from "./hooks/useAnimatedFavicon";
 
+const LOGO_SRC = "/logo_raunet.jpeg";
 const INSTAGRAM_URL = "https://www.instagram.com/raunet.argentina";
-const WHATSAPP_URL =
-  "https://wa.me/5491100000000?text=Hola%20Raunet%20Argentina!%20Quiero%20sumarme%20a%20jugar";
+const WHATSAPP_URL = "https://chat.whatsapp.com/GRv6fXiBxoQJKc6Sxl47a6";
 const OFFICIAL_EMAIL = "contacto@raunetargentina.com.ar";
 
 const NAV_LINKS = [
@@ -37,7 +39,7 @@ const REGLAS_DATA = [
   {
     titulo: "1. El Saque (Inicio del punto)",
     detalle:
-      "Los 4 jugadores se ubican alrededor de la red a una distancia mínima reglamentaria (aprox. 2,10 m / 7 pies). El sacador golpea la pelota hacia la red para que rebote hacia el receptor contrario. Si la pelota toca el aro o no rebota limpiamente, es falta.",
+      "Los 4 jugadores se ubican alrededor de la red a una distancia mínima reglamentaria (aprox. 2,10 m / 7 pies). El sacador golpea la pelota hacia la red para que rebote hacia el receptor contrario. Si la pelota toca el aro o rebota más de una vez en la red, es falta.",
   },
   {
     titulo: "2. Juego 360° y 3 Toques por Equipo",
@@ -66,6 +68,8 @@ const RANKING_DATA = [
 ];
 
 export default function App() {
+  useAnimatedFavicon(LOGO_SRC);
+
   const [darkMode, setDarkMode] = useState(() => {
     return localStorage.getItem("raunet-theme") === "dark";
   });
@@ -111,20 +115,18 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-raunet-navy dark:text-slate-100 transition-colors duration-300 selection:bg-raunet-accent selection:text-slate-950">
-      
       <RaunetScrollBackdrop />
 
-      {/* Contenido principal por encima del backdrop */}
       <div className="relative z-10">
-
+        {/* ================= NAVBAR ================= */}
         <header className="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-raunet-navy/85 border-b border-slate-200/80 dark:border-slate-800">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="#inicio" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-raunet-sky to-raunet-accent p-0.5 transition-transform duration-300 group-hover:rotate-45">
-                <div className="w-full h-full rounded-full bg-white dark:bg-raunet-navy flex items-center justify-center">
-                  <CircleDot className="w-5 h-5 text-raunet-sky" />
-                </div>
-              </div>
+              <img
+                src={LOGO_SRC}
+                alt="Escudo Raunet Argentina"
+                className="w-9 h-9 rounded-lg object-contain bg-white p-0.5 border border-slate-200 dark:border-slate-700 transition-transform duration-300 group-hover:scale-105"
+              />
               <span className="font-extrabold tracking-tight text-lg uppercase">
                 Raunet <span className="text-raunet-sky">Argentina</span>
               </span>
@@ -179,6 +181,9 @@ export default function App() {
           )}
         </header>
 
+        {/* Logo animado arriba a la derecha de la página */}
+        <FloatingRaunetBadge logoSrc={LOGO_SRC} />
+
         {/* ================= 1. INICIO ================= */}
         <section id="inicio" className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
@@ -189,11 +194,11 @@ export default function App() {
               </span>
 
               <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08]">
-                Donde la rapidez y la estrategia deciden el punto. Bienvenido al {" "}
+                Si el vóley y el tenis tuvieran un hijo, sería el{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-raunet-sky to-raunet-accent">
-                  Raunet.
+                  Raunet
                 </span>
-                
+                .
               </h1>
 
               <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl leading-relaxed">
@@ -225,7 +230,7 @@ export default function App() {
                 </div>
                 <p className="font-bold text-lg">Espacio para Foto Principal de Acción</p>
                 <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs mt-1">
-                  
+                  Ideal para una foto horizontal de un remate en la red o torneo.
                 </p>
               </div>
               <div className="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-5 px-4 py-3 rounded-2xl bg-white dark:bg-raunet-card border border-slate-200 dark:border-slate-700 shadow-lg">
@@ -488,7 +493,6 @@ export default function App() {
                 No necesitás experiencia previa ni tener red propia. Escribinos y te sumamos a la próxima juntada, clínica o torneo.
               </p>
 
-              {/* Botones rápidos de Instagram y WhatsApp */}
               <div className="flex flex-wrap gap-2.5 pt-1">
                 <a
                   href={INSTAGRAM_URL}
@@ -510,7 +514,6 @@ export default function App() {
               </div>
 
               <div className="space-y-3 pt-1">
-                {/* Copiar correo rápido */}
                 <div className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/95 dark:bg-raunet-card/95 border border-slate-200 dark:border-slate-800">
                   <div className="flex items-center gap-3 min-w-0">
                     <Mail className="w-6 h-6 text-raunet-accent shrink-0" />
@@ -639,7 +642,11 @@ export default function App() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid gap-10 md:grid-cols-12 text-sm">
             <div className="md:col-span-5 space-y-3">
               <div className="flex items-center gap-2.5">
-                <CircleDot className="w-5 h-5 text-raunet-sky" />
+                <img
+                  src={LOGO_SRC}
+                  alt="Logo Raunet Argentina"
+                  className="w-7 h-7 rounded-md object-contain bg-white p-0.5 border border-slate-200 dark:border-slate-700"
+                />
                 <span className="font-extrabold uppercase tracking-tight text-slate-900 dark:text-white text-base">
                   Raunet <span className="text-raunet-sky">Argentina</span>
                 </span>
