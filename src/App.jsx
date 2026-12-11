@@ -13,19 +13,25 @@ import {
   Users,
   Zap,
   CircleDot,
-  Send,
-  Camera,
   Copy,
   Check,
+  MessageCircle,
 } from "lucide-react";
 import RaunetScrollBackdrop from "./components/RaunetScrollBackdrop";
 import FloatingRaunetBadge from "./components/FloatingRaunetBadge";
 import { useAnimatedFavicon } from "./hooks/useAnimatedFavicon";
 
 const LOGO_SRC = "/logo_raunet.jpeg";
+const FOTO_PRINCIPAL_SRC = "/foto_principal.jpg";
+const FOTO_REGLAS_SRC = "/foto_reglas.jpg";
+const FOTO_GRUPAL_SRC = "/foto_grupal.jpg";
+const FOTO_PARQUE_SRC = "/foto_parque.jpg";
+const FOTO_TORNEO_SRC = "/torneo.jpg";
+const FOTO_TORNEO_IZQ_SRC = "/torneo_izq.jpg";
+
 const INSTAGRAM_URL = "https://www.instagram.com/raunet.argentina";
 const WHATSAPP_URL = "https://chat.whatsapp.com/GRv6fXiBxoQJKc6Sxl47a6";
-const OFFICIAL_EMAIL = "contacto@raunetargentina.com.ar";
+const OFFICIAL_EMAIL = "raunetargentina@gmail.com";
 
 const NAV_LINKS = [
   { label: "Inicio", href: "#inicio" },
@@ -39,7 +45,7 @@ const REGLAS_DATA = [
   {
     titulo: "1. El Saque (Inicio del punto)",
     detalle:
-      "Los 4 jugadores se ubican alrededor de la red a una distancia mínima reglamentaria (aprox. 2,10 m / 7 pies). El sacador golpea la pelota hacia la red para que rebote hacia el receptor contrario. Si la pelota toca el aro o rebota más de una vez en la red, es falta.",
+      "Los 4 jugadores se ubican alrededor de la red a una distancia mínima reglamentaria (aprox. 2,10 m / 7 pies). El sacador golpea la pelota hacia la red para que rebote hacia el receptor contrario. Si la pelota toca el aro o no rebota limpiamente, es falta.",
   },
   {
     titulo: "2. Juego 360° y 3 Toques por Equipo",
@@ -67,6 +73,27 @@ const RANKING_DATA = [
   { pos: 6, dupla: "Dupla Ejemplo 6", ciudad: "CABA", categoria: "Femenino", puntos: 990 },
 ];
 
+const ACERCA_CARDS = [
+  {
+    titulo: "Torneos Nacionales",
+    src: FOTO_TORNEO_SRC,
+    alt: "Premiación y comunidad en torneo nacional de Raunet Argentina",
+    positionClass: "object-top",
+  },
+  {
+    titulo: "Juntadas en Parques",
+    src: FOTO_PARQUE_SRC,
+    alt: "Juntada de Raunet Argentina en el parque con la red en el césped",
+    positionClass: "object-top",
+  },
+  {
+    titulo: "Clinics y Escuelita",
+    src: FOTO_TORNEO_IZQ_SRC,
+    alt: "Jugadores y entrenamientos de la comunidad de Raunet Argentina",
+    positionClass: "object-top",
+  },
+];
+
 export default function App() {
   useAnimatedFavicon(LOGO_SRC);
 
@@ -78,7 +105,6 @@ export default function App() {
   const [busqueda, setBusqueda] = useState("");
   const [categoriaFiltro, setCategoriaFiltro] = useState("Todas");
   const [copiado, setCopiado] = useState(false);
-  const [enviado, setEnviado] = useState(false);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -106,19 +132,11 @@ export default function App() {
     setTimeout(() => setCopiado(false), 2500);
   };
 
-  const handleContactSubmit = (e) => {
-    e.preventDefault();
-    setEnviado(true);
-    setTimeout(() => setEnviado(false), 4000);
-    e.target.reset();
-  };
-
   return (
     <div className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-raunet-navy dark:text-slate-100 transition-colors duration-300 selection:bg-raunet-accent selection:text-slate-950">
       <RaunetScrollBackdrop />
 
       <div className="relative z-10">
-        {/* ================= NAVBAR ================= */}
         <header className="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-raunet-navy/85 border-b border-slate-200/80 dark:border-slate-800">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
             <a href="#inicio" className="flex items-center gap-2.5 group">
@@ -181,10 +199,8 @@ export default function App() {
           )}
         </header>
 
-        {/* Logo animado arriba a la derecha de la página */}
         <FloatingRaunetBadge logoSrc={LOGO_SRC} />
 
-        {/* ================= 1. INICIO ================= */}
         <section id="inicio" className="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
@@ -222,16 +238,13 @@ export default function App() {
               </div>
             </div>
 
-            {/* ESPACIO PARA FOTO PRINCIPAL (HERO) */}
             <div className="relative">
-              <div className="aspect-[4/3] rounded-3xl border-2 border-dashed border-raunet-sky/50 bg-gradient-to-br from-raunet-sky/10 via-white/85 to-raunet-accent/10 dark:from-raunet-card/90 dark:via-raunet-navy/90 dark:to-raunet-card/90 flex flex-col items-center justify-center p-8 text-center shadow-xl">
-                <div className="w-16 h-16 rounded-full bg-raunet-sky/15 flex items-center justify-center mb-4">
-                  <Camera className="w-8 h-8 text-raunet-sky" />
-                </div>
-                <p className="font-bold text-lg">Espacio para Foto Principal de Acción</p>
-                <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs mt-1">
-                  Ideal para una foto horizontal de un remate en la red o torneo.
-                </p>
+              <div className="aspect-[4/3] rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-xl bg-slate-900">
+                <img
+                  src={FOTO_PRINCIPAL_SRC}
+                  alt="Jugador lanzándose a golpear la pelota cerca de la red de Raunet"
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
               <div className="hidden sm:flex items-center gap-3 absolute -bottom-5 -left-5 px-4 py-3 rounded-2xl bg-white dark:bg-raunet-card border border-slate-200 dark:border-slate-700 shadow-lg">
                 <span className="w-4 h-4 rounded-full bg-raunet-accent animate-pulse" />
@@ -274,7 +287,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* ================= 2. REGLAS ================= */}
         <section
           id="reglas"
           className="py-20 bg-white/85 dark:bg-raunet-card/50 border-y border-slate-200/70 dark:border-slate-800"
@@ -291,13 +303,12 @@ export default function App() {
                 Nuestro objetivo es que cada jugador en Argentina conozca las reglas oficiales con las que se compite a nivel internacional.
               </p>
 
-              {/* ESPACIO PARA FOTO DE REGLAS / CANCHA */}
-              <div className="aspect-video rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/90 dark:bg-raunet-navy/90 flex flex-col items-center justify-center p-6 text-center mt-4">
-                <Camera className="w-7 h-7 text-raunet-accent mb-2" />
-                <p className="text-sm font-bold">Espacio para Foto de Saque / Red</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Foto mostrando la posición de los 4 jugadores alrededor de la red.
-                </p>
+              <div className="aspect-video rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-md mt-4">
+                <img
+                  src={FOTO_REGLAS_SRC}
+                  alt="Jugadores disputando un punto alrededor de la red de Raunet"
+                  className="w-full h-full object-cover object-center"
+                />
               </div>
             </div>
 
@@ -333,7 +344,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* ================= 3. RANKING OFICIAL ================= */}
         <section id="ranking" className="py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -430,7 +440,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* ================= 4. ACERCA DE ================= */}
         <section
           id="acerca"
           className="py-20 bg-white/85 dark:bg-raunet-card/50 border-y border-slate-200/70 dark:border-slate-800"
@@ -452,37 +461,38 @@ export default function App() {
                 </p>
               </div>
 
-              {/* ESPACIO PARA FOTO GRUPAL */}
-              <div className="aspect-[16/10] rounded-3xl border-2 border-dashed border-raunet-sky/50 bg-slate-50/90 dark:bg-raunet-navy/90 flex flex-col items-center justify-center p-8 text-center">
-                <Camera className="w-8 h-8 text-raunet-sky mb-2" />
-                <p className="font-bold">Espacio para Foto Grupal / Comunidad</p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-xs mt-1">
-                  Foto de todo el equipo o participantes de un torneo nacional.
-                </p>
+              <div className="aspect-[16/10] rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-lg">
+                <img
+                  src={FOTO_GRUPAL_SRC}
+                  alt="Comunidad de Raunet Argentina reunida en cancha"
+                  className="w-full h-full object-cover object-top"
+                />
               </div>
             </div>
 
             <div className="grid sm:grid-cols-3 gap-5">
-              {["Torneos Nacionales", "Juntadas en Parques", "Clinics y Escuelita"].map(
-                (titulo) => (
-                  <div
-                    key={titulo}
-                    className="aspect-[4/3] rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/90 dark:bg-raunet-navy/90 flex flex-col items-center justify-center p-5 text-center"
-                  >
-                    <Camera className="w-6 h-6 text-slate-400 mb-2" />
-                    <p className="text-sm font-bold">{titulo}</p>
-                    <span className="text-xs text-slate-500">Espacio para foto</span>
+              {ACERCA_CARDS.map((card) => (
+                <div
+                  key={card.titulo}
+                  className="group relative aspect-[4/3] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-900 shadow-sm"
+                >
+                  <img
+                    src={card.src}
+                    alt={card.alt}
+                    className={`w-full h-full object-cover ${card.positionClass} group-hover:scale-105 transition-transform duration-300`}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/45 to-transparent p-4">
+                    <p className="text-sm font-bold text-white">{card.titulo}</p>
                   </div>
-                )
-              )}
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* ================= 5. CONTACTO ================= */}
         <section id="contacto" className="py-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12">
-            <div className="space-y-6">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-6 space-y-6">
               <span className="text-xs font-extrabold uppercase tracking-widest text-raunet-sky">
                 Sumate a la red
               </span>
@@ -493,62 +503,13 @@ export default function App() {
                 No necesitás experiencia previa ni tener red propia. Escribinos y te sumamos a la próxima juntada, clínica o torneo.
               </p>
 
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                <a
-                  href={INSTAGRAM_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs bg-white/95 dark:bg-raunet-card/95 border border-slate-200 dark:border-slate-800 hover:border-raunet-sky transition-colors"
-                >
-                  Instagram <ExternalLink className="w-3.5 h-3.5 text-raunet-sky" />
-                </a>
-
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex-1 min-w-[160px] flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs bg-raunet-accent text-slate-950 hover:brightness-105 transition-all"
-                >
-                  WhatsApp <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              </div>
-
-              <div className="space-y-3 pt-1">
-                <div className="flex items-center justify-between gap-3 p-4 rounded-2xl bg-white/95 dark:bg-raunet-card/95 border border-slate-200 dark:border-slate-800">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <Mail className="w-6 h-6 text-raunet-accent shrink-0" />
-                    <div className="truncate">
-                      <p className="font-bold text-sm">Correo oficial</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                        {OFFICIAL_EMAIL}
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCopiarEmail}
-                    className="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
-                  >
-                    {copiado ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-emerald-500" /> Copiado
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" /> Copiar
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/95 dark:bg-raunet-card/95 border border-slate-200 dark:border-slate-800">
-                  <MapPin className="w-6 h-6 text-raunet-sky shrink-0" />
-                  <div>
-                    <p className="font-bold text-sm">Comunidad en Argentina</p>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      Buenos Aires • Córdoba • Rosario • Mendoza y más sedes
-                    </p>
-                  </div>
+              <div className="flex items-center gap-3 p-4 rounded-2xl bg-white/95 dark:bg-raunet-card/95 border border-slate-200 dark:border-slate-800">
+                <MapPin className="w-6 h-6 text-raunet-sky shrink-0" />
+                <div>
+                  <p className="font-bold text-sm">Comunidad en Argentina</p>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Buenos Aires • Córdoba • Rosario • Mendoza y más sedes
+                  </p>
                 </div>
               </div>
 
@@ -560,84 +521,86 @@ export default function App() {
               </div>
             </div>
 
-            <form
-              onSubmit={handleContactSubmit}
-              className="p-6 sm:p-8 rounded-3xl bg-white/95 dark:bg-raunet-card/95 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4"
-            >
-              <h3 className="font-bold text-xl flex items-center gap-2">
-                <Send className="w-5 h-5 text-raunet-sky" /> Envianos un mensaje
-              </h3>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-                  Nombre y apellido
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="Tu nombre"
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-raunet-navy border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-raunet-sky text-sm"
-                />
-              </div>
-
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-                    Email o @usuario
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="tu@email.com o @ig"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-raunet-navy border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-raunet-sky text-sm"
-                  />
+            <div className="lg:col-span-6 space-y-3">
+              <div className="flex items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-white/95 dark:bg-raunet-card/95 border border-slate-200 dark:border-slate-800 hover:border-raunet-sky transition-colors">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <Mail className="w-5 h-5 text-raunet-sky shrink-0" />
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Email
+                  </span>
                 </div>
-
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-                    Motivo
-                  </label>
-                  <select
-                    defaultValue="jugar"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-raunet-navy border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-raunet-sky text-sm"
+                <div className="flex items-center gap-3 min-w-0">
+                  <a
+                    href={`mailto:${OFFICIAL_EMAIL}`}
+                    className="text-sm font-semibold truncate hover:text-raunet-sky transition-colors"
                   >
-                    <option value="jugar">Sumarme a jugar</option>
-                    <option value="torneo">Torneos y eventos</option>
-                    <option value="sede">Abrir sede / provincia</option>
-                    <option value="otro">Otra consulta</option>
-                  </select>
+                    {OFFICIAL_EMAIL}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopiarEmail}
+                    aria-label="Copiar correo electrónico"
+                    className="p-2 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 shrink-0 cursor-pointer transition-colors"
+                  >
+                    {copiado ? (
+                      <Check className="w-4 h-4 text-emerald-500" />
+                    ) : (
+                      <Copy className="w-4 h-4" />
+                    )}
+                  </button>
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-                  Mensaje
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  placeholder="Contanos desde qué ciudad nos escribís o en qué te gustaría participar..."
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-raunet-navy border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-raunet-sky text-sm"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-3 rounded-xl font-bold bg-raunet-sky hover:bg-raunet-sky-light text-white flex items-center justify-center gap-2 transition-colors cursor-pointer"
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-white/95 dark:bg-raunet-card/95 border border-slate-200 dark:border-slate-800 hover:border-raunet-accent transition-colors group"
               >
-                <Send className="w-4 h-4" /> Enviar consulta
-              </button>
+                <div className="flex items-center gap-3.5">
+                  <MessageCircle className="w-5 h-5 text-raunet-accent shrink-0" />
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    WhatsApp
+                  </span>
+                </div>
+                <span className="text-sm font-semibold flex items-center gap-1.5 group-hover:text-raunet-accent transition-colors">
+                  Grupo de la comunidad <ExternalLink className="w-3.5 h-3.5" />
+                </span>
+              </a>
 
-              {enviado && (
-                <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 text-center">
-                  ¡Mensaje enviado! Te responderemos a la brevedad.
-                </p>
-              )}
-            </form>
+              <a
+                href={INSTAGRAM_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between gap-3 px-5 py-4 rounded-2xl bg-white/95 dark:bg-raunet-card/95 border border-slate-200 dark:border-slate-800 hover:border-raunet-sky transition-colors group"
+              >
+                <div className="flex items-center gap-3.5">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="w-5 h-5 text-raunet-sky shrink-0"
+                    aria-hidden="true"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    Instagram
+                  </span>
+                </div>
+                <span className="text-sm font-semibold flex items-center gap-1.5 group-hover:text-raunet-sky transition-colors">
+                  @raunet.argentina <ExternalLink className="w-3.5 h-3.5" />
+                </span>
+              </a>
+            </div>
           </div>
         </section>
 
-        {/* ================= FOOTER ================= */}
         <footer className="bg-white/95 dark:bg-raunet-card/95 border-t border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 grid gap-10 md:grid-cols-12 text-sm">
             <div className="md:col-span-5 space-y-3">
