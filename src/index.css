@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-raunet-sky: #0EA5E9;
+  --color-raunet-sky-light: #38BDF8;
+  --color-raunet-accent: #EAB308;
+  --color-raunet-navy: #0B1120;
+  --color-raunet-card: #131C31;
+}
+
+html {
+  scroll-behavior: smooth;
+}
